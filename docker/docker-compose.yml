@@ -1,0 +1,21 @@
+version: '3'
+services:
+  todoback:
+    ports:
+      - 3001:3001
+    build: ./todo-app/back-end
+  todofront:
+    ports:
+      - 3000:3000
+    depends_on:
+      - todoback
+    build: ./todo-app/front-end
+    environment:
+      - REACT_APP_API_HOST=todoback
+  todotests:
+    environment:
+      - FRONT_HOST=todofront
+    depends_on:
+      - todofront
+      - todoback
+    build: ./todo-app/tests
